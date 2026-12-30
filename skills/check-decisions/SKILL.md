@@ -7,12 +7,12 @@ description: Check the team's klarbase decision log before choosing an approach.
 
 Find what the team already decided, so nobody reopens a settled question or contradicts it by accident.
 
-If no klarbase tools are available, use the `connect` skill from this plugin. Never answer from memory as if you had searched.
+If no klarbase tools are available, use the `check-connection` skill from this plugin. Never answer from memory as if you had searched.
 
 ## Steps
 
-1. **Search.** Call `search_decisions` with the topic in two or three words. If nothing fits, try once or twice more with other words for the same thing: the technology, the problem it solves, the rejected option. Search covers rejected alternatives too. For an ID such as KD142, call `get_decision` directly.
-2. **Read what matters.** Call `get_decision` for each result that affects the task. The summary says what was decided; the rationale, rejected alternatives and consequences tell you whether it applies here.
+1. **Search.** Call `search_decisions` with one to three words that name the thing itself, such as "MCP sessions". Long phrases can miss a decision that exists, so try a few short searches before you conclude there is none: the technology, the problem it solves, the rejected option. Search covers rejected alternatives too. For an ID such as KD142, call `get_decision` directly.
+2. **Read what matters.** Call `get_decision` for each result that affects the task. The summary says what was decided; the rationale, rejected alternatives and consequences tell you whether it applies here. If the result has no rationale, call `get_decision` again with its `version` number.
 3. **Weigh the status.**
 
    | Status | What to do |
@@ -27,7 +27,7 @@ If no klarbase tools are available, use the `connect` skill from this plugin. Ne
 
 ## When the request contradicts an active decision
 
-Say so before doing the work. Give the ID, what was decided and why, and what the request would change. Then let the user choose:
+Say so before doing the work. Give the ID, what was decided and why, and what the request would change. A plan or explanation may follow the warning, but changes wait until the user chooses:
 
 - keep to the decision and adjust the request, or
 - replace the decision, using the `log-decisions` skill to supersede it.

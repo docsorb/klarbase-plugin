@@ -2,14 +2,14 @@
   "$schema": "https://json.schemastore.org/claude-code-plugin-manifest.json",
   "name": "klarbase",
   "displayName": "klarbase Decisions",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "description": "Your team's shared decision log in Claude. Checks what was already decided before work starts, flags conflicts, and logs new decisions with their reasoning once you approve them. Needs a klarbase workspace.",
   "author": {
     "name": "DocsOrb",
     "email": "support@klarbase.app",
     "url": "https://klarbase.app"
   },
-  "homepage": "https://klarbase.app/integrations/claude",
+  "homepage": "https://klarbase.app",
   "privacyPolicyUrl": "https://klarbase.app/legal/privacy",
   "license": "MIT",
   "keywords": [

@@ -7,14 +7,14 @@ description: Brief the user on their team's decisions from the klarbase decision
 
 Give the user a short briefing they can act on, not a dump of the log.
 
-If no klarbase tools are available, use the `connect` skill from this plugin.
+If no klarbase tools are available, use the `check-connection` skill from this plugin.
 
 ## Steps
 
 1. **Set the scope** from what the user said: a collection, a team, a start date. If they named none, cover the whole workspace. Call `list_collections` when you need the exact name of a collection.
-2. **Get the timeline** with `list_decisions`, passing `since` as YYYY-MM-DD for "since last week" and similar. When a result offers a `before` number and the period isn't covered yet, use it to fetch the next page.
+2. **Get the timeline** with `list_decisions`, passing `since` as YYYY-MM-DD for "since last week" and similar. When a result offers a `before` number and the period isn't covered yet, use it to fetch the next page. `since` goes by the last change, so an older decision can appear because it was edited or replaced. Don't count it as new.
 3. **Check what is waiting** with `list_pending_reviews`: what needs the user's review, and which of their own changes are pending.
-4. **Read the important ones** with `get_decision`, so you can explain why and not only what. Skip this for minor decisions.
+4. **Read the important ones** with `get_decision`, so you can explain why and not only what. If the result has no rationale, call it again with the `version` number. Skip this for minor decisions, and never make up a reason.
 
 ## The briefing
 

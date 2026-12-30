@@ -7,7 +7,7 @@ description: Record decisions in the team's klarbase decision log, with the user
 
 Capture the choice and the reasoning, so someone picking up this work later doesn't have to ask.
 
-If no klarbase tools are available, use the `connect` skill from this plugin.
+If no klarbase tools are available, use the `check-connection` skill from this plugin.
 
 ## What is worth logging
 
@@ -15,7 +15,7 @@ Log a choice between options, made for a reason, that someone continuing this wo
 
 ## Steps
 
-1. **Look for an existing decision** on each topic with `search_decisions`, then pick the right tool:
+1. **Look for an existing decision** on each topic with `search_decisions`, using a few short searches of one to three words, then pick the right tool:
 
    | Situation | Tool |
    | - | - |
@@ -23,8 +23,8 @@ Log a choice between options, made for a reason, that someone continuing this wo
    | The actual choice changed | `supersede_decision` |
    | Same choice, clearer wording or reasoning | `update_decision`, with the `base_version` you read using `get_decision` |
 
-2. **Show the user a short list**: a title and one line for each. Don't invent IDs; klarbase assigns them. For a replacement, show what replaces what. For an edit, show what changes.
-3. **Wait for a clear yes.** The user can confirm, edit or drop items. A general "sounds good" about the work itself is not approval to log. Never save anything without approval.
+2. **Show the user a draft**: a title and one line for each decision, plus the context, reasons, alternatives and links you would save with it, kept brief. Don't invent IDs; klarbase assigns them. For a replacement, show what replaces what. For an edit, show what changes.
+3. **Wait for a clear yes to the draft.** "Log this" is a request for the draft, not approval of it. The user can confirm, edit or drop items. A general "sounds good" about the work itself is not approval to log. Never save anything without approval.
 4. **Save** the approved items, several new ones in a single `log_decisions` call. Pick the collection from `list_collections`; leave it out to use General.
 5. **Report the IDs** you got back. If a result says a change is pending approval, say who approves it.
 

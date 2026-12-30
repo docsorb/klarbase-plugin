@@ -2,7 +2,7 @@
 
 klarbase is a shared decision log for teams working with AI. This plugin lets Claude check what your team already decided before it starts work, point out conflicts, and record new decisions with the reasoning behind them, once you approve them.
 
-You need a klarbase workspace, either on [klarbase Cloud](https://klarbase.app/pricing) (paid) or self-hosted.
+It is for teams that already use klarbase and have their workspace connected to Claude. The plugin contains skills only. It doesn't include or add a server.
 
 ## What you can ask
 
@@ -18,20 +18,19 @@ You need a klarbase workspace, either on [klarbase Cloud](https://klarbase.app/p
 | `check-decisions` | Searches the log before work starts and flags requests that contradict an active decision |
 | `log-decisions` | Drafts decisions from the conversation, asks for your approval, then saves, replaces or edits them |
 | `catch-up` | Briefs you on recent decisions and on reviews waiting for you |
-| `connect` | Helps you connect your workspace and fix connection problems |
+| `check-connection` | Explains what is missing when the klarbase tools aren't available |
 
-The skills work with the tools of your own klarbase workspace, which you connect once as described below. The plugin doesn't include a server entry, because every workspace has its own address.
+## The klarbase tools the skills use
 
-## Connect your workspace
+These tools come from your klarbase workspace, not from this plugin. DocsOrb, the publisher of this plugin, runs klarbase Cloud. Self-hosted workspaces are run by your own organization.
 
-Your address looks like `https://acme.klarbase.app/mcp`. You find it in klarbase under **Connect**.
+| Tools | What they do |
+| - | - |
+| `search_decisions`, `list_decisions`, `get_decision`, `get_decision_history` | Read decisions, their reasoning and their earlier versions |
+| `list_collections`, `list_pending_reviews`, `discussions` | Read collections, changes waiting for approval, and objections, proposals and questions |
+| `log_decisions`, `supersede_decision`, `update_decision` | Save new decisions, replace one, or edit one as a new version |
 
-- **Claude on the web, desktop, mobile and Cowork:** go to **Settings → Connectors → Add custom connector**, enter the address and sign in. On Team and Enterprise plans, an Owner adds the connector first.
-- **Claude Code:** run this command with your own address, then run `/mcp` in a new session and sign in.
-
-  ```bash
-  claude mcp add --transport http klarbase https://acme.klarbase.app/mcp
-  ```
+klarbase also offers tools to restore a version, take part in discussions and manage collections, including deleting an empty one. The skills mention discussions only for when you ask; they don't use the others.
 
 ## Data and permissions
 
@@ -45,7 +44,7 @@ See the [privacy policy](https://klarbase.app/legal/privacy) for how long klarba
 
 ## Support
 
-Write to support@klarbase.app. Setup guide: [klarbase with Claude](https://klarbase.app/integrations/claude).
+Write to support@klarbase.app.
 
 ## License
 

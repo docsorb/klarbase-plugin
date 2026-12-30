@@ -24,8 +24,15 @@ On Team and Enterprise plans an Owner adds the connector for the organization fi
 
 **Claude Code**
 
-1. The plugin asks for the address when it is enabled. To change it later, open `/config` and edit **klarbase MCP address**.
-2. Run `/mcp`, choose klarbase and sign in.
+A klarbase connector added on claude.ai may already be available here; `/mcp` shows it. Otherwise:
+
+1. Give the user this command with their own address, to run in a terminal:
+
+   ```bash
+   claude mcp add --transport http klarbase https://acme.klarbase.app/mcp
+   ```
+
+2. In a new session, run `/mcp`, choose klarbase and sign in.
 
 ## Check that it works
 

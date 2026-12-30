@@ -12,13 +12,12 @@
   "homepage": "https://klarbase.app/integrations/claude",
   "privacyPolicyUrl": "https://klarbase.app/legal/privacy",
   "license": "MIT",
-  "keywords": ["decisions", "decision-log", "adr", "architecture-decision-records", "team-memory", "mcp"],
-  "userConfig": {
-    "mcp_url": {
-      "type": "string",
-      "title": "klarbase MCP address",
-      "description": "Your workspace address followed by /mcp, for example https://acme.klarbase.app/mcp. You find it in klarbase under Connect. Self-hosted addresses work too.",
-      "required": true
-    }
-  }
+  "keywords": [
+    "decisions",
+    "decision-log",
+    "adr",
+    "architecture-decision-records",
+    "team-memory",
+    "mcp"
+  ]
 }

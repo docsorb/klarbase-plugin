@@ -20,19 +20,23 @@ You need a klarbase workspace, either on [klarbase Cloud](https://klarbase.app/p
 | `catch-up` | Briefs you on recent decisions and on reviews waiting for you |
 | `connect` | Helps you connect your workspace and fix connection problems |
 
-The plugin also declares one remote MCP server: your own klarbase workspace.
+The skills work with the tools of your own klarbase workspace, which you connect once as described below. The plugin doesn't include a server entry, because every workspace has its own address.
 
 ## Connect your workspace
 
-Every workspace has its own address, such as `https://acme.klarbase.app/mcp`. You find yours in klarbase under **Connect**.
+Your address looks like `https://acme.klarbase.app/mcp`. You find it in klarbase under **Connect**.
 
-- **Claude on the web, desktop, mobile and Cowork:** go to **Settings → Connectors → Add custom connector**, enter the address and sign in. This step is needed because the plugin can't know your address in advance. On Team and Enterprise plans, an Owner adds the connector first.
-- **Claude Code:** enter the address when the plugin asks for it, then run `/mcp` and sign in.
+- **Claude on the web, desktop, mobile and Cowork:** go to **Settings → Connectors → Add custom connector**, enter the address and sign in. On Team and Enterprise plans, an Owner adds the connector first.
+- **Claude Code:** run this command with your own address, then run `/mcp` in a new session and sign in.
+
+  ```bash
+  claude mcp add --transport http klarbase https://acme.klarbase.app/mcp
+  ```
 
 ## Data and permissions
 
-- The plugin contains only text instructions and the server entry. It has no scripts or hooks, installs nothing and stores no decisions itself.
-- Claude sends search words, and the decisions, edits and discussion texts you approve, to the klarbase address you entered and nowhere else. klarbase stores them in your workspace, along with the name of the AI app and, if Claude gives it, the model.
+- The plugin contains only text instructions. It has no scripts or hooks, connects to nothing by itself, installs nothing and stores no decisions.
+- Claude sends search words, and the decisions, edits and discussion texts you approve, to the klarbase workspace you connected and nowhere else. klarbase stores them in your workspace, along with the name of the AI app and, if Claude gives it, the model.
 - You sign in through your browser with OAuth. The plugin never asks for a password or token.
 - Claude sees only what your klarbase account can see. A workspace admin can limit what you can do through AI apps.
 - The skills tell Claude to get your approval before it saves anything. Approving a decision under your team's approval rules happens only in the klarbase web app.
